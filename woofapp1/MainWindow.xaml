@@ -1,0 +1,78 @@
+﻿<view:BaseView x:Class="woofapp1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:view="clr-namespace:woofapp1.view"
+        mc:Ignorable="d"
+        Title="Стабильность" Height="600" Width="800" Background="#555555">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="{Binding Stability, StringFormat='Стабильность: {0:F2}'}" 
+                   Foreground="White" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="63*"/>
+                <ColumnDefinition Width="52*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <DataGrid Grid.Column="0" 
+                      ItemsSource="{Binding Items}" 
+                      SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                      AutoGenerateColumns="False" 
+                      CanUserAddRows="False"
+                      Background="White"
+                      RowBackground="White"
+                      AlternatingRowBackground="#F0F0F0" Grid.ColumnSpan="2">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="60"/>
+                    <DataGridTextColumn Header="Имя" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="Трансцендентность" Binding="{Binding Transcendence}" Width="150"/>
+                    <DataGridTextColumn Header="Возраст" Binding="{Binding Age}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Button Grid.Column="2" Content="Гайд" Width="60" Height="60" VerticalAlignment="Top" Margin="10,0,0,0" 
+        Command="{Binding GuideCommand}" />
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,30,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Vertical" Width="120">
+                <Button Content="Добавить" Margin="0,0,0,10" Height="30" Command="{Binding AddCommand}"/>
+                <Button Content="Изменить" Height="30" Command="{Binding EditCommand}"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Vertical" Width="120" Margin="20,0,0,0">
+
+                <Button Content="Удалить" Margin="0,0,0,10" Height="30" 
+                        Command="{Binding DeleteCommand}" 
+                        CommandParameter="{Binding SelectedItem}"/>
+                <Button Content="Обновить" Height="30" Command="{Binding UpdateRequestCommand}"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Vertical" Width="160" HorizontalAlignment="Center">
+                <Button Content="Разлом" Foreground="DarkRed" Margin="0,0,0,10" Height="30" Command="{Binding RiftCommand}"/>
+                <Button Content="Стабилизация" Foreground="DarkGreen" Height="30" Command="{Binding StabilizeCommand}"/>
+            </StackPanel>
+
+
+            <Button Grid.Column="4" Content="Выход" Width="60" Height="60" VerticalAlignment="Center" Command="{Binding ExitCommand}"/>
+        </Grid>
+    </Grid>
+</view:BaseView>

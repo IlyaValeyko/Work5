@@ -1,7 +1,8 @@
-﻿using model.Entities;
+﻿using logic.Logic;
+using model.Entities;
+using Shared.Interfaces;
 using System;
 using System.Collections.Generic;
-using logic.Logic;
 namespace laba1.BusinessLogic
 {
     public class SushnostBusinessLogic

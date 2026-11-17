@@ -1,9 +1,10 @@
 ﻿using DataAccessLayer;
-using laba1;                
-using logic.Logic;          
-using laba1.BusinessLogic;  
+using laba1;
+using logic.Logic;
+using laba1.BusinessLogic;
 using Ninject.Modules;
 using model.Entities;
+using Shared.Interfaces;
 
 namespace logic.IoC
 {
@@ -30,8 +31,12 @@ namespace logic.IoC
             //    .ToConstant(new EntityRepository<Sushnost>(new AppDbContext()))
             //    .InSingletonScope();
 
-            Bind<SushnostLogic>()
+            Bind<SushnostModel>()
                 .ToSelf()
+                .InSingletonScope();
+
+            Bind<IModel>()
+                .To<SushnostModel>()
                 .InSingletonScope();
         }
     }
